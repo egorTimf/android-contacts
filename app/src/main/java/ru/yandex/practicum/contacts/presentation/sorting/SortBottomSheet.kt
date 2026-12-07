@@ -30,7 +30,7 @@ fun SortBottomSheet(
             selected.firstOrNull()?.let { onSortOrderSelected(it) }
         },
         onDismiss = onDismiss
-    ) { sortOrder, isSelected ->
+    ) { sortOrder, isSelected, _ ->
         SortOrderOption(
             isSelected = isSelected,
             sortOrder = sortOrder,

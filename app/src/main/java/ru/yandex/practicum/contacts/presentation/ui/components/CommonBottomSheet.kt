@@ -21,7 +21,7 @@ fun <T> CommonBottomSheet(
     selectedItems: Set<T>,
     onItemsSelected: (Set<T>) -> Unit,
     onDismiss: () -> Unit,
-    itemContent: @Composable (T, Boolean) -> Unit
+    itemContent: @Composable (T, Boolean, (Boolean) -> Unit) -> Unit
 ) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
@@ -58,26 +58,21 @@ fun <T> CommonBottomSheet(
             ) {
                 items(items) { item ->
                     val isSelected = selectedItems.contains(item)
+                    val onCheckedChange: (Boolean) -> Unit = { checked ->
+                        onItemsSelected(if (checked) selectedItems + item else selectedItems - item)
+                    }
                     Surface(
                         modifier = Modifier
                             .fillMaxWidth()
                             .padding(vertical = 4.dp),
-                        onClick = {
-                            val newSelection = selectedItems.toMutableSet()
-                            if (isSelected) {
-                                newSelection.remove(item)
-                            } else {
-                                newSelection.add(item)
-                            }
-                            onItemsSelected(newSelection)
-                        },
+                        onClick = { onCheckedChange(!isSelected) },
                         color = if (isSelected) {
                             MaterialTheme.colorScheme.primaryContainer
                         } else {
                             MaterialTheme.colorScheme.surface
                         }
                     ) {
-                        itemContent(item, isSelected)
+                        itemContent(item, isSelected, onCheckedChange)
                     }
                 }
             }
